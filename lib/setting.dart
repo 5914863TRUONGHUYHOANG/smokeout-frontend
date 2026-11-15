@@ -8,42 +8,46 @@ class SettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFF4F6F0),
+      appBar: AppBar(
+        backgroundColor: const Color(0xFFF4F6F0),
+        elevation: 0,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_ios, color: Color(0xFF3B5323)),
+          onPressed: () {
+            if (Navigator.canPop(context)) {
+              Navigator.pop(context);
+            } else {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('이전 화면으로 돌아갑니다.')),
+              );
+            }
+          },
+        ),
+        title: const Text(
+          '설정',
+          style: TextStyle(
+            fontSize: 20,
+            fontWeight: FontWeight.bold,
+            color: Color(0xFF3B5323),
+          ),
+        ),
+      ),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(16.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // 상단 타이틀 및 설명 영역
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: const [
-                      Text(
-                        '설정',
-                        style: TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.bold,
-                          color: Color(0xFF3B5323),
-                        ),
-                      ),
-                      SizedBox(height: 4),
-                      Text(
-                        '더 나은 금연과 운동을 위한 설정을 관리해요!',
-                        style: TextStyle(
-                          fontSize: 13,
-                          color: Colors.grey,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
+              const Text(
+                '더 나은 금연과 운동을 위한 설정을 관리해요!',
+                style: TextStyle(
+                  fontSize: 13,
+                  color: Colors.grey,
+                ),
               ),
               const SizedBox(height: 20),
 
-              // 프로필 카드 영역 (이름: 햄냥이)
+              // 프로필 카드 영역
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
@@ -59,7 +63,6 @@ class SettingsScreen extends StatelessWidget {
                 ),
                 child: Row(
                   children: [
-                    // 프로필 아바타 및 아이콘 영역
                     const CircleAvatar(
                       radius: 28,
                       backgroundColor: Color(0xFFD6E5D0),
