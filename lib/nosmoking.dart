@@ -1,26 +1,5 @@
 import 'package:flutter/material.dart';
 
-void main() {
-  runApp(const MyApp());
-}
-
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Smoke Out - 금연',
-      theme: ThemeData(
-        scaffoldBackgroundColor: const Color(0xFFF5F6F0),
-        fontFamily: 'sans-serif',
-      ),
-      home: const NoSmokingScreen(),
-    );
-  }
-}
-
 class NoSmokingScreen extends StatefulWidget {
   const NoSmokingScreen({super.key});
 
