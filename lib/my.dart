@@ -342,6 +342,51 @@ class _MyScreenState extends State<MyScreen> {
           ),
         ),
       ),
+
+      // Bottom Navigation
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: 3,
+        type: BottomNavigationBarType.fixed,
+        selectedItemColor: green,
+        unselectedItemColor: Colors.grey,
+        selectedLabelStyle: const TextStyle(
+          fontWeight: FontWeight.bold,
+        ),
+
+        onTap: (index) {
+          if (index == 0) {
+            // 홈 화면으로 돌아가기
+            Navigator.popUntil(context, ((route) => route.isFirst));
+          } else if (index == 1) {
+            // 운동 화면으로 이동
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => ExerciseScreen(),
+              ),
+            );
+          }
+        },
+        
+        items: const [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home),
+            label: '홈',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.directions_run),
+            label: '운동',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.emoji_events),
+            label: '랭킹',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person),
+            label: 'MY',
+          ),
+        ],
+      ),
     );
   }
 
