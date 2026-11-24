@@ -297,28 +297,6 @@ class _RankingScreenState extends State<RankingScreen> {
           ),
         ),
       ),
-      // 하단 네비게이션 바: 홈, 운동, 랭킹, 금연, MY
-      bottomNavigationBar: Container(
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          border: Border(top: BorderSide(color: Color(0xFFE2EAD8), width: 1)),
-        ),
-        child: BottomNavigationBar(
-          currentIndex: 2, // 랭킹 탭이 3번째(index 2)
-          selectedItemColor: const Color(0xFF4A5D3F),
-          unselectedItemColor: Colors.grey,
-          type: BottomNavigationBarType.fixed,
-          backgroundColor: Colors.white,
-          elevation: 0,
-          items: const [
-            BottomNavigationBarItem(icon: Icon(Icons.home_outlined), label: '홈'),
-            BottomNavigationBarItem(icon: Icon(Icons.directions_run), label: '운동'),
-            BottomNavigationBarItem(icon: Icon(Icons.emoji_events), label: '랭킹'),
-            BottomNavigationBarItem(icon: Icon(Icons.smoke_free), label: '금연'),
-            BottomNavigationBarItem(icon: Icon(Icons.person_outline), label: 'MY'),
-          ],
-        ),
-      ),
     );
   }
 
@@ -372,7 +350,7 @@ class _RankingScreenState extends State<RankingScreen> {
           children: [
             CircleAvatar(
               radius: radius,
-              backgroundColor: color.withOpacity(0.3),
+              backgroundColor: color.withValues(alpha: 0.3),
               child: CircleAvatar(
                 radius: radius - 3,
                 backgroundColor: color,
