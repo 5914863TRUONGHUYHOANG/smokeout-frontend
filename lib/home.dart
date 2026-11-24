@@ -1,6 +1,7 @@
-import 'home_smoke_sataus.dart';
-
 import 'package:flutter/material.dart';
+import 'home_smoke_sataus.dart';
+import 'main.dart'
+    show SmokingProfileData, smokingProfile, formatSmokingNumber;
 
 // 기존 홈 화면
 class HomeScreen extends StatelessWidget {
@@ -173,102 +174,69 @@ class HomeScreen extends StatelessWidget {
 
                   const SizedBox(height: 4),
 
-                  // 금연 현황 3개
+                  // 금연 현황 3개: MY 프로필/설정에서 수정한 값과 자동 연동
                   SizedBox(
                     height: 70,
-                    child: Row(
-                      children: [
-                        // 금연한 일
-                        Expanded(
-                          child: Column(
-                            children: [
-                              const SizedBox(width: 10),
+                    child: ValueListenableBuilder<SmokingProfileData>(
+                      valueListenable: smokingProfile,
+                      builder: (context, profile, _) {
+                        final quitDays = profile.quitDays;
+                        final avoided = profile.avoidedCigarettes;
+                        final saved = profile.savedMoney;
 
-                              const Icon(
-                                Icons.calendar_month,
-                                color: darkGreen,
-                                size: 22,
+                        return Row(
+                          children: [
+                            Expanded(
+                              child: Column(
+                                children: [
+                                  const SizedBox(width: 10),
+                                  const Icon(Icons.calendar_month,
+                                      color: darkGreen, size: 22),
+                                  const Text('금연한 일',
+                                      style: TextStyle(fontSize: 12, color: textGray)),
+                                  Text(profile.quitStartDate == null ? '미설정' : '$quitDays일',
+                                      style: const TextStyle(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.bold,
+                                          color: darkGreen)),
+                                ],
                               ),
-                              Text(
-                                '금연한 일',
-                                style: TextStyle(fontSize: 12, color: textGray),
+                            ),
+                            Container(width: 1, height: 60, color: borderGreen),
+                            Expanded(
+                              child: Column(
+                                children: [
+                                  const SizedBox(width: 10),
+                                  Image.asset('assets/smoke_free.png', width: 24, height: 24),
+                                  const Text('참은 담배',
+                                      style: TextStyle(fontSize: 12, color: textGray)),
+                                  Text('${formatSmokingNumber(avoided)}개비',
+                                      style: const TextStyle(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.bold,
+                                          color: darkGreen)),
+                                ],
                               ),
-
-                              Text(
-                                '15일',
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
-                                  color: darkGreen,
-                                ),
+                            ),
+                            Container(width: 1, height: 60, color: borderGreen),
+                            Expanded(
+                              child: Column(
+                                children: [
+                                  const SizedBox(width: 10),
+                                  const Icon(Icons.payment, color: darkGreen, size: 22),
+                                  const Text('아낀 금액',
+                                      style: TextStyle(fontSize: 12, color: textGray)),
+                                  Text('${formatSmokingNumber(saved)}원',
+                                      style: const TextStyle(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.bold,
+                                          color: darkGreen)),
+                                ],
                               ),
-                            ],
-                          ),
-                        ),
-
-                        // 구분선
-                        Container(width: 1, height: 60, color: borderGreen),
-
-                        // 참은 담배
-                        Expanded(
-                          child: Column(
-                            children: [
-                              const SizedBox(width: 10),
-
-                              Image.asset(
-                                'assets/smoke_free.png',
-                                width: 24,
-                                height: 24,
-                              ),
-
-                              Text(
-                                '참은 담배',
-                                style: TextStyle(fontSize: 12, color: textGray),
-                              ),
-
-                              Text(
-                                '300개비',
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
-                                  color: darkGreen,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-
-                        // 구분선
-                        Container(width: 1, height: 60, color: borderGreen),
-
-                        // 아낀 금액
-                        Expanded(
-                          child: Column(
-                            children: [
-                              const SizedBox(width: 10),
-
-                              const Icon(
-                                Icons.payment,
-                                color: darkGreen,
-                                size: 22,
-                              ),
-                              Text(
-                                '아낀 금액',
-                                style: TextStyle(fontSize: 12, color: textGray),
-                              ),
-
-                              Text(
-                                '120,000원',
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
-                                  color: darkGreen,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
+                            ),
+                          ],
+                        );
+                      },
                     ),
                   ),
                 ],

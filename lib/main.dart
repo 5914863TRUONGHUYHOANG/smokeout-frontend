@@ -174,3 +174,73 @@ class _TabItemState extends State<_TabItem> {
     );
   }
 }
+
+
+import 'package:flutter/foundation.dart';
+
+class SmokingProfileData {
+  final int cigarettesPerDay;
+  final int packPrice;
+  final DateTime? quitStartDate;
+
+  const SmokingProfileData({
+    required this.cigarettesPerDay,
+    required this.packPrice,
+    required this.quitStartDate,
+  });
+
+  SmokingProfileData copyWith({
+    int? cigarettesPerDay,
+    int? packPrice,
+    DateTime? quitStartDate,
+  }) {
+    return SmokingProfileData(
+      cigarettesPerDay:
+          cigarettesPerDay ?? this.cigarettesPerDay,
+      packPrice: packPrice ?? this.packPrice,
+      quitStartDate: quitStartDate ?? this.quitStartDate,
+    );
+  }
+
+  // 금연 일수
+  int get quitDays {
+    if (quitStartDate == null) return 0;
+
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final start = DateTime(
+      quitStartDate!.year,
+      quitStartDate!.month,
+      quitStartDate!.day,
+    );
+
+    final days = today.difference(start).inDays;
+    return days < 0 ? 0 : days;
+  }
+
+  // 참은 담배 개비
+  int get avoidedCigarettes =>
+      quitDays * cigarettesPerDay;
+
+  // 아낀 금액 (한 갑 20개비)
+  int get savedMoney =>
+      (avoidedCigarettes * packPrice / 20).round();
+}
+
+// HOME, MY, SETTING이 공유하는 데이터
+final ValueNotifier<SmokingProfileData> smokingProfile =
+    ValueNotifier(
+  const SmokingProfileData(
+    cigarettesPerDay: 0,
+    packPrice: 0,
+    quitStartDate: null,
+  ),
+);
+
+// 숫자에 쉼표 추가
+String formatSmokingNumber(int value) {
+  return value.toString().replaceAllMapped(
+    RegExp(r'(\d)(?=(\d{3})+(?!\d))'),
+    (match) => '${match[1]},',
+  );
+}
