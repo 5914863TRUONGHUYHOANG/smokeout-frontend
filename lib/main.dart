@@ -26,7 +26,7 @@ class MyApp extends StatelessWidget {
         useMaterial3: true,
       ),
       // 기존 로그인 화면은 그대로 유지합니다.
-      home: const LoginScreen(),
+      home: const SplashScreen(),
       // login.dart의 로그인 완료 코드는 '/home'으로 이동합니다.
       routes: {'/home': (context) => const MainScreen()},
     );
@@ -176,8 +176,6 @@ class _TabItemState extends State<_TabItem> {
 }
 
 
-import 'package:flutter/foundation.dart';
-
 class SmokingProfileData {
   final int cigarettesPerDay;
   final int packPrice;
@@ -243,4 +241,40 @@ String formatSmokingNumber(int value) {
     RegExp(r'(\d)(?=(\d{3})+(?!\d))'),
     (match) => '${match[1]},',
   );
+}
+
+class SplashScreen extends StatefulWidget {
+  const SplashScreen({super.key});
+
+  @override
+  State<SplashScreen> createState() => _SplashScreenState();
+}
+
+class _SplashScreenState extends State<SplashScreen> {
+  @override
+  void initState() {
+    super.initState();
+
+    Future.delayed(const Duration(seconds: 2), () {
+      if (!mounted) return;
+
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(
+          builder: (_) => const LoginScreen(),
+        ),
+      );
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SizedBox.expand(
+        child: Image.asset(
+          'assets/splash_logo.png',
+          fit: BoxFit.fill,
+        ),
+      ),
+    );
+  }
 }
