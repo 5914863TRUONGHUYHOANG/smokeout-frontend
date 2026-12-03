@@ -1,6 +1,8 @@
-
+import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'setting.dart' show SettingsScreen;
+
+import 'package:image_picker/image_picker.dart';
 import 'exercise.dart' show ExerciseScreen;
 
 void main() {
@@ -10,6 +12,23 @@ void main() {
 const Color green = Color(0xFF5E8B45);
 const Color lightGreen = Color(0xFFECF3E5);
 const Color background = Color(0xFFF3F6EB);
+
+class ProfilePhoto {
+  static final ValueNotifier<Uint8List?> image =
+      ValueNotifier<Uint8List?>(null);
+
+  static Future<void> pickImage() async {
+    final picker = ImagePicker();
+
+    final XFile? selectedImage = await picker.pickImage(
+      source: ImageSource.gallery,
+    );
+
+    if (selectedImage != null) {
+      image.value = await selectedImage.readAsBytes();
+    }
+  }
+}
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -139,15 +158,24 @@ class _MyScreenState extends State<MyScreen> {
                   },
                   child: Row(
                     children: [
-                      const CircleAvatar(
-                        radius: 34,
-                        backgroundColor: Color(0xFFE5EDD8),
-                        child: Icon(
-                          Icons.person,
-                          size: 46,
-                          color: Color(0xFF7CA065),
-                        ),
-                      ),
+                      ValueListenableBuilder<Uint8List?>(
+  valueListenable: ProfilePhoto.image,
+  builder: (context, photo, child) {
+    return CircleAvatar(
+      radius: 34,
+      backgroundColor: const Color(0xFFE5EDD8),
+      backgroundImage:
+          photo != null ? MemoryImage(photo) : null,
+      child: photo == null
+          ? const Icon(
+              Icons.person,
+              size: 46,
+              color: Color(0xFF7CA065),
+            )
+          : null,
+    );
+  },
+),
 
                       const SizedBox(width: 16),
 
@@ -342,51 +370,6 @@ class _MyScreenState extends State<MyScreen> {
           ),
         ),
       ),
-
-      // Bottom Navigation
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: 3,
-        type: BottomNavigationBarType.fixed,
-        selectedItemColor: green,
-        unselectedItemColor: Colors.grey,
-        selectedLabelStyle: const TextStyle(
-          fontWeight: FontWeight.bold,
-        ),
-
-        onTap: (index) {
-          if (index == 0) {
-            // 홈 화면으로 돌아가기
-            Navigator.popUntil(context, ((route) => route.isFirst));
-          } else if (index == 1) {
-            // 운동 화면으로 이동
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (_) => ExerciseScreen(),
-              ),
-            );
-          }
-        },
-        
-        items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home),
-            label: '홈',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.directions_run),
-            label: '운동',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.emoji_events),
-            label: '랭킹',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.person),
-            label: 'MY',
-          ),
-        ],
-      ),
     );
   }
 
@@ -567,29 +550,31 @@ class _ProfileScreenState extends State<ProfileScreen> {
             // Profile Image
             Stack(
               children: [
-                const CircleAvatar(
-                  radius: 55,
-                  backgroundColor: Color(0xFFE5EDD8),
-                  child: Icon(
-                    Icons.person,
-                    size: 75,
-                    color: Color(0xFF7CA065),
-                  ),
-                ),
+                ValueListenableBuilder<Uint8List?>(
+  valueListenable: ProfilePhoto.image,
+  builder: (context, photo, child) {
+    return CircleAvatar(
+      radius: 55,
+      backgroundColor: const Color(0xFFE5EDD8),
+      backgroundImage: photo != null ? MemoryImage(photo) : null,
+      child: photo == null
+          ? const Icon(
+              Icons.person,
+              size: 75,
+              color: Color(0xFF7CA065),
+            )
+          : null,
+    );
+  },
+),
 
                 Positioned(
                   bottom: 0,
                   right: 0,
                   child: GestureDetector(
-                    onTap: () {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text(
-                            '사진 선택 기능은 이미지 업로드 연동이 필요합니다.',
-                          ),
-                        ),
-                      );
-                    },
+                    onTap: () async {
+  await ProfilePhoto.pickImage();
+},
                     child: Container(
                       padding: const EdgeInsets.all(9),
                       decoration: const BoxDecoration(
